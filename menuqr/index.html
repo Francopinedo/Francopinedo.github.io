@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miga &amp; Grano · Menú QR (Demo Visual)</title>
+    <style>
+      :root {
+        --bg: #12100e;
+        --card: #1b1815;
+        --border: rgba(245, 238, 228, 0.1);
+        --text: #f7f2eb;
+        --muted: #b6aa9c;
+        --accent: #e7b56c;
+        --ok: #22c55e;
+        --off: #ef4444;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(18, 16, 14, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 14px 0; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+      .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); display: inline-block; }
+      .pill {
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill.active, .pill.primary { background: var(--accent); color: #19130b; border-color: var(--accent); }
+      .hero { padding: 40px 0 24px; }
+      .badge {
+        display: inline-block; font-size: 11px; letter-spacing: 0.08em; font-weight: 700;
+        padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+        background: rgba(231, 181, 108, 0.14); color: var(--accent);
+        border: 1px solid rgba(231, 181, 108, 0.3);
+      }
+      h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin-bottom: 10px; }
+      .sub { color: var(--muted); max-width: 60ch; font-size: 15px; }
+      .controls {
+        display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+        justify-content: space-between; margin: 24px 0 18px;
+      }
+      .search {
+        flex: 1; min-width: 220px; max-width: 340px;
+        background: var(--card); border: 1px solid var(--border);
+        color: var(--text); border-radius: 999px; padding: 10px 16px; font-size: 14px;
+      }
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 36px; }
+      .card {
+        background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+        padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+      .cat { font-size: 11px; color: var(--accent); font-weight: 700; letter-spacing: 0.06em; }
+      .status {
+        font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      }
+      .status.ok { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+      .status.off { background: rgba(239, 68, 68, 0.14); color: #fca5a5; }
+      .price { font-size: 18px; font-weight: 700; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+      .admin-bar {
+        background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+        padding: 18px; margin-bottom: 42px; display: flex; justify-content: space-between;
+        align-items: center; gap: 16px; flex-wrap: wrap;
+      }
+      footer { border-top: 1px solid var(--border); padding: 20px 0 36px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <span class="dot"></span>
+          <span>Miga &amp; Grano · Menú QR</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="pill" href="https://github.com/Francopinedo/CartaBar" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          <a class="pill primary" href="https://francopinedo.github.io" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <span class="badge">DEMO VISUAL ESTÁTICA · GITHUB PAGES</span>
+        <h1>Carta digital interactiva para cafetería &amp; panadería</h1>
+        <p class="sub">
+          Vista previa estática de la aplicación full-stack construida con Next.js 16, React 19, TypeScript, Prisma, SQLite, NextAuth y Tailwind CSS. Prueba la búsqueda en tiempo real, filtros por categoría y el simulador de disponibilidad.
+        </p>
+      </section>
+
+      <section class="controls">
+        <input id="searchInput" class="search" type="search" placeholder="Buscar producto (ej. medialuna, café, tostado)..." />
+        <div class="tabs" id="catTabs"></div>
+      </section>
+
+      <section class="grid" id="menuGrid"></section>
+
+      <section class="admin-bar">
+        <div>
+          <strong style="display:block; margin-bottom:4px;">Simulador de panel admin (sin credenciales ni BD)</strong>
+          <span style="color:var(--muted); font-size:13.5px;">En producción el dueño activa o pausa productos en SQLite vía Server Actions protegidas con NextAuth.</span>
+        </div>
+        <button id="toggleModeBtn" class="pill" type="button">Modo edición demo: OFF</button>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+        <span>Miga &amp; Grano · Demo visual sin conexión a base de datos ni credenciales</span>
+        <a href="https://francopinedo.github.io" style="color:var(--accent);">francopinedo.github.io</a>
+      </div>
+    </footer>
+
+    <script>
+      const ITEMS = [
+        { id: 1, name: 'Medialuna de manteca', category: 'Medialunas', price: 350, available: true, description: 'Hojaldrada, tierna y brillante.' },
+        { id: 2, name: 'Café con leche', category: 'Café & Bebidas', price: 800, available: true, description: 'Espresso doble con leche vaporizada.' },
+        { id: 3, name: 'Flat White', category: 'Café & Bebidas', price: 950, available: true, description: 'Doble ristretto y microespuma sedosa.' },
+        { id: 4, name: 'Facturas surtidas x6', category: 'Panadería', price: 1800, available: true, description: 'Selección artesanal horneada cada mañana.' },
+        { id: 5, name: 'Croissant de almendras', category: 'Medialunas', price: 1100, available: true, description: 'Relleno con crema frangipane y láminas tostadas.' },
+        { id: 6, name: 'Tostado de jamón y queso', category: 'Panadería', price: 1200, available: false, description: 'Pan de masa madre grillado al momento.' },
+      ];
+
+      const categories = ['Todas', 'Medialunas', 'Café & Bebidas', 'Panadería'];
+      let activeCat = 'Todas';
+      let editMode = false;
+
+      const tabsEl = document.getElementById('catTabs');
+      const gridEl = document.getElementById('menuGrid');
+      const searchEl = document.getElementById('searchInput');
+      const toggleBtn = document.getElementById('toggleModeBtn');
+
+      function renderTabs() {
+        tabsEl.innerHTML = '';
+        categories.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pill' + (activeCat === c ? ' active' : '');
+          b.textContent = c;
+          b.onclick = () => { activeCat = c; renderTabs(); renderGrid(); };
+          tabsEl.appendChild(b);
+        });
+      }
+
+      function renderGrid() {
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = ITEMS.filter((item) => {
+          const catOk = activeCat === 'Todas' || item.category === activeCat;
+          const qOk = !q || item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        gridEl.innerHTML = filtered.map((item) => `
+          <article class="card">
+            <div class="card-top">
+              <span class="cat">${item.category}</span>
+              <span class="status ${item.available ? 'ok' : 'off'}">${item.available ? 'Disponible' : 'Sin stock'}</span>
+            </div>
+            <h3>${item.name}</h3>
+            <p style="color:var(--muted); font-size:13.5px;">${item.description}</p>
+            <div class="price">
+              <span>$${item.price}</span>
+              ${editMode ? `<button class="pill" type="button" onclick="window.toggleStock(${item.id})">${item.available ? 'Pausar' : 'Activar'}</button>` : ''}
+            </div>
+          </article>
+        `).join('') || '<p style="color:var(--muted);">No se encontraron productos para esa búsqueda.</p>';
+      }
+
+      window.toggleStock = (id) => {
+        const found = ITEMS.find((x) => x.id === id);
+        if (found) { found.available = !found.available; renderGrid(); }
+      };
+
+      toggleBtn.onclick = () => {
+        editMode = !editMode;
+        toggleBtn.textContent = `Modo edición demo: ${editMode ? 'ON' : 'OFF'}`;
+        toggleBtn.classList.toggle('active', editMode);
+        renderGrid();
+      };
+
+      searchEl.addEventListener('input', renderGrid);
+      renderTabs();
+      renderGrid();
+    </script>
+  </body>
+</html>

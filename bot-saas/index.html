@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bot SaaS · Chatbots, Conocimiento y Cobranzas (Demo Visual)</title>
+    <style>
+      :root {
+        --bg: #0c0e13;
+        --card: #151821;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f5f8;
+        --muted: #98a2b3;
+        --accent: #a78bfa;
+        --ok: #22c55e;
+        --warn: #f59e0b;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+      a { color: inherit; text-decoration: none; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+      header { position: sticky; top: 0; z-index: 20; background: rgba(12, 14, 19, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+      .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); display: inline-block; }
+      .pill { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+      .pill.active, .pill.primary { background: var(--accent); color: #120d21; border-color: var(--accent); }
+      .hero { padding: 38px 0 22px; }
+      .badge { display: inline-block; font-size: 11px; letter-spacing: 0.08em; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; background: rgba(167, 139, 250, 0.14); color: var(--accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+      h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin-bottom: 10px; }
+      .sub { color: var(--muted); max-width: 62ch; font-size: 15px; }
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 18px; }
+      .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 36px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+      .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+      .kpi small { color: var(--muted); font-size: 12px; display: block; margin-bottom: 6px; }
+      .kpi strong { font-size: 24px; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+      th { color: var(--muted); font-size: 12px; font-weight: 600; }
+      .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+      .tag.ok { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+      .tag.warn { background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+      .chat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; margin-bottom: 12px; }
+      .msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 14px; }
+      .msg.bot { background: var(--card); border: 1px solid var(--border); align-self: flex-start; }
+      .msg.user { background: var(--accent); color: #120d21; align-self: flex-end; font-weight: 600; }
+      .chat-row { display: flex; gap: 10px; }
+      .chat-row input { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; font-size: 14px; }
+      footer { border-top: 1px solid var(--border); padding: 20px 0 36px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand"><span class="dot"></span><span>Bot SaaS · Automatización &amp; Cobranzas</span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="pill" href="https://github.com/Francopinedo/bot-saas" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          <a class="pill primary" href="https://francopinedo.github.io" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <span class="badge">DEMO VISUAL ESTÁTICA · GITHUB PAGES</span>
+        <h1>Plataforma SaaS para bots de atención y recordatorios de cobro</h1>
+        <p class="sub">
+          Vista previa interactiva de la arquitectura full-stack (Backend API en Laravel + Frontend en Next.js 16 / React 19 / Tailwind v4): gestión de base de conocimiento, cola de cobranzas y simulador de respuestas del bot.
+        </p>
+      </section>
+
+      <div class="tabs" id="navTabs">
+        <button class="pill active" data-tab="cobranzas" type="button">Cobranzas automáticas</button>
+        <button class="pill" data-tab="conocimiento" type="button">Base de conocimiento</button>
+        <button class="pill" data-tab="probar" type="button">Probar Bot (Demo)</button>
+      </div>
+
+      <section id="tab-cobranzas" class="panel">
+        <div class="grid-3">
+          <div class="kpi"><small>Recordatorios programados (demo)</small><strong>3</strong></div>
+          <div class="kpi"><small>Comando backend</small><strong style="font-size:16px;">SendPaymentReminders</strong></div>
+          <div class="kpi"><small>Estado de datos</small><strong style="font-size:16px; color:var(--accent);">Ficticios / Demo</strong></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Cliente demo</th><th>Vencimiento</th><th>Monto</th><th>Estado</th><th>Acción</th></tr>
+          </thead>
+          <tbody id="cobranzasBody"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-conocimiento" class="panel" style="display:none;">
+        <h3 style="margin-bottom:12px;">Documentos indexados en KnowledgeBaseController</h3>
+        <div class="grid-3" id="kbGrid"></div>
+      </section>
+
+      <section id="tab-probar" class="panel" style="display:none;">
+        <div class="chat-box" id="chatBox">
+          <div class="msg bot">Hola, soy el bot demo de Bot SaaS. Pregúntame por horarios, medios de pago o recordatorios de factura.</div>
+        </div>
+        <div class="chat-row">
+          <input id="chatInput" type="text" placeholder="Escribe una consulta (ej. medios de pago, horarios, vencimiento)..." />
+          <button id="sendBtn" class="pill primary" type="button">Enviar</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+        <span>Bot SaaS · Demo visual sin credenciales, webhooks ni datos reales de clientes</span>
+        <a href="https://francopinedo.github.io" style="color:var(--accent);">francopinedo.github.io</a>
+      </div>
+    </footer>
+
+    <script>
+      const REMINDERS = [
+        { id: 1, client: 'Cuenta Demo Norte', due: '2026-12-15', amount: '$45.000', sent: false },
+        { id: 2, client: 'Comercio Ejemplo Sur', due: '2026-12-12', amount: '$28.500', sent: true },
+        { id: 3, client: 'Estudio Demo Centro', due: '2026-12-18', amount: '$62.000', sent: false },
+      ];
+      const KB_ITEMS = [
+        { title: 'Política de pagos y vencimientos', tag: 'Cobranzas', body: 'Acepta transferencia, débito y link de pago; envía aviso automático 48 h antes del vencimiento.' },
+        { title: 'Horarios de soporte', tag: 'Atención', body: 'Lunes a viernes de 09:00 a 18:00 (UTC-3), con respuestas automáticas 24/7 fuera de horario.' },
+        { title: 'Alta de cuenta SaaS', tag: 'Onboarding', body: 'Cada organización administra su propia base de conocimiento y reglas aisladas por tenant.' },
+      ];
+
+      document.querySelectorAll('#navTabs .pill').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('#navTabs .pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          ['cobranzas', 'conocimiento', 'probar'].forEach((id) => {
+            document.getElementById('tab-' + id).style.display = btn.dataset.tab === id ? 'block' : 'none';
+          });
+        };
+      });
+
+      function renderCobranzas() {
+        document.getElementById('cobranzasBody').innerHTML = REMINDERS.map((r) => `
+          <tr>
+            <td>${r.client}</td>
+            <td>${r.due}</td>
+            <td>${r.amount}</td>
+            <td><span class="tag ${r.sent ? 'ok' : 'warn'}">${r.sent ? 'Recordatorio enviado' : 'Pendiente'}</span></td>
+            <td><button class="pill" type="button" onclick="window.simSend(${r.id})">${r.sent ? 'Reenviar demo' : 'Simular envío'}</button></td>
+          </tr>
+        `).join('');
+      }
+      window.simSend = (id) => {
+        const item = REMINDERS.find((x) => x.id === id);
+        if (item) { item.sent = true; renderCobranzas(); }
+      };
+
+      document.getElementById('kbGrid').innerHTML = KB_ITEMS.map((k) => `
+        <article class="kpi">
+          <span class="tag ok" style="display:inline-block; margin-bottom:8px;">${k.tag}</span>
+          <h4 style="margin-bottom:6px;">${k.title}</h4>
+          <p style="color:var(--muted); font-size:13.5px;">${k.body}</p>
+        </article>
+      `).join('');
+
+      const chatBox = document.getElementById('chatBox');
+      const chatInput = document.getElementById('chatInput');
+      function sendMsg() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        chatBox.innerHTML += `<div class="msg user">${text.replace(/</g, '&lt;')}</div>`;
+        const q = text.toLowerCase();
+        let reply = 'En producción consulto la base de conocimiento en Laravel y respondo según el contexto de tu empresa.';
+        if (q.includes('pago') || q.includes('venc')) reply = 'Los vencimientos se notifican automáticamente 48 h antes con enlace de pago o transferencia.';
+        else if (q.includes('hora')) reply = 'El equipo humano atiende de lunes a viernes de 09:00 a 18:00, y el bot responde 24/7.';
+        chatBox.innerHTML += `<div class="msg bot">${reply}</div>`;
+        chatInput.value = '';
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+      document.getElementById('sendBtn').onclick = sendMsg;
+      chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMsg(); });
+
+      renderCobranzas();
+    </script>
+  </body>
+</html>
